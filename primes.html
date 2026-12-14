@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>primes — Will Dean</title>
+<meta name="description" content="Will Dean's personal website for math, art, and other escapades.">
+<meta property="og:title" content="Will Dean">
+<meta property="og:description" content="Will Dean's personal website for math, art, and other escapades.">
+<meta property="og:image" content="images/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="home-button" href="./" aria-label="home"><img src="images/edosan-small.webp" width="250" height="260" alt=""></a>
+<main class="page light tall">
+  <h1 class="center">PICTURESQUE PRIMES</h1>
+  <div class="space"></div>
+
+<div class="gallery-wide-gap">
+  <div class="row">
+    <figure style="--r: 1.339">
+      <a href="images/primes/full/oldkenyon-prime-factor8.png"><img src="images/primes/oldkenyon-prime-factor8.webp" width="2656" height="1984" alt="old kenyon" fetchpriority="high"></a>
+      <figcaption>old kenyon</figcaption>
+    </figure>
+  </div>
+  <div class="row">
+    <figure style="--r: 1.393">
+      <a href="images/primes/full/fomenko-prime-factor10.png"><img src="images/primes/fomenko-prime-factor10.webp" width="1360" height="976" alt="anatoly fomenko's 1971 &quot;homotopy groups of spheres&quot;"></a>
+      <figcaption>anatoly fomenko's 1971 "homotopy groups of spheres"</figcaption>
+    </figure>
+    <figure style="--r: 0.663">
+      <a href="images/primes/full/spindle-prime-factor11.png"><img src="images/primes/spindle-prime-factor11.webp" width="976" height="1472" alt="henry moore's &quot;spindle piece&quot; seen outside hayes hall, kenyon college"></a>
+      <figcaption>henry moore's "spindle piece" seen outside hayes hall, kenyon college</figcaption>
+    </figure>
+    <figure style="--r: 0.809">
+      <a href="images/primes/full/legendre-prime-factor4.png"><img src="images/primes/legendre-prime-factor4.webp" width="880" height="1088" alt="caricature of adrien-marie legendre"></a>
+      <figcaption>caricature of adrien-marie legendre</figcaption>
+    </figure>
+  </div>
+  <div class="row">
+    <figure style="--r: 1.322">
+      <a href="images/primes/full/whitney-prime-factor15.png"><img src="images/primes/whitney-prime-factor15.webp" width="1248" height="944" alt="the Whitney Umbrella" loading="lazy"></a>
+      <figcaption>the Whitney Umbrella</figcaption>
+    </figure>
+    <figure style="--r: 0.598">
+      <a href="images/primes/full/me-prime-factor15.png"><img src="images/primes/me-prime-factor15.webp" width="832" height="1392" alt="me" loading="lazy"></a>
+      <figcaption>me</figcaption>
+    </figure>
+    <figure style="--r: 1.000">
+      <a href="images/primes/full/weezer-prime-factor12.png"><img src="images/primes/weezer-prime-factor12.webp" width="1664" height="1664" alt="weezer's self-titled album" loading="lazy"></a>
+      <figcaption>weezer's self-titled album</figcaption>
+    </figure>
+  </div>
+</div>
+  <div class="space"></div>
+
+  <p class="text">
+    - My project for Kenyon College’s Scientific Computing Seminar, Spring 2023<br>
+    - Completed under the guidance of Dr. Judy Holdener<br>
+    - Inspired by <u><a href="https://archive.bridgesmathart.org/2016/bridges2016-359.pdf" target="_blank">Zachary Abel’s 2016 work</a></u>, these are “prime portraits”<br>
+    &nbsp; &nbsp; &nbsp; &nbsp; (also inspired by just about everything Robert Bosch has done)<br>
+    - The number given by reading the entire image as a number from left-to-right, top-to-bottom is a <u><a href="https://en.wikipedia.org/wiki/Prime_number" target="_blank">prime number</a></u><br>
+    <br>
+    You read that correct! These are numbers with <i>thousands </i>of digits<br>
+    Lucky for us, large primes are nothing new, and these numbers pale in comparison to the <u><a href="https://t5k.org/primes/lists/all.txt" target="_blank">top dogs</a></u><br>
+    (but I’d like to see a Mersenne prime try to look like Weezer!)<br>
+    Why are we lucky? Because we stand on the shoulders of giants!<br>
+    &nbsp; &nbsp; &nbsp; &nbsp; in other words, there are many ‘fast’ primality algorithms<br>
+    &nbsp; &nbsp; &nbsp; &nbsp; we employed the <u><a href="https://en.wikipedia.org/wiki/Miller%E2%80%93Rabin_primality_test" target="_blank">Miller-Rabin primality test</a></u> which gives a tunable error<br>
+    &nbsp; &nbsp; &nbsp; &nbsp; i.e., the chance that a composite number is concluded prime by the test<br>
+    &nbsp; &nbsp; &nbsp; &nbsp; namely, the error is provably (1/4)^<i>k</i> after <i>k</i> trials<br>
+    &nbsp; &nbsp; &nbsp; &nbsp; we ran 100 trials for each number<br>
+    &nbsp; &nbsp; &nbsp; &nbsp; (eventually, we hope to provide <u><a href="https://en.wikipedia.org/wiki/Elliptic_curve_primality" target="_blank">ECPP</a></u> certificates for each number)
+  </p>
+  <div class="space"></div>
+  <div class="space"></div>
+
+  <h2 class="text"><sup>sneak peak of a related project soon to come:</sup></h2>
+  <div class="player">
+    <button type="button" aria-label="play">▶</button>
+    <span>clair de lune, 4000-digit prime</span>
+    <span class="note">♫</span>
+    <audio src="audio/clair_2sec-prime.mp3" preload="none"></audio>
+  </div>
+  <h2 class="text"><sup>stay tuned ^_^</sup></h2>
+  <div class="space"></div>
+</main>
+<script>
+  // play / pause button for the sound clip
+  var player = document.querySelector('.player');
+  var audio = player.querySelector('audio');
+  var button = player.querySelector('button');
+  button.onclick = function () { audio.paused ? audio.play() : audio.pause(); };
+  audio.onplay = function () { button.textContent = '❚❚'; };
+  audio.onpause = audio.onended = function () { button.textContent = '▶'; };
+</script>
+</body>
+</html>

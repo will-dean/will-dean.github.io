@@ -1,0 +1,187 @@
+/*
+  Will Dean's site: one stylesheet for every page.
+
+  Sizes are in rem. Like the old Cargo site, 1rem grows and shrinks
+  with the window: on a wide screen it follows the window's height,
+  on a phone (or any tall, narrow window) it follows the width.
+*/
+
+/* ---------- fonts ---------- */
+
+/* All text uses fonts already on the visitor's phone or computer: nothing to download,
+   so text shows up right away. */
+
+/* ---------- base ---------- */
+
+html {
+  font-size: max(8px, 1.44vh);
+}
+@media (orientation: portrait) {
+  html { font-size: calc(3.62px + 1.311vw); }
+}
+
+body {
+  margin: 0;
+  background: #2d2d2d;
+  color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: .035em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2 { letter-spacing: .112rem; }
+
+h1 {
+  margin: 0;
+  overflow-wrap: break-word;
+  font-weight: 800;
+  font-size: 4.9rem;
+  line-height: 1.1;
+}
+
+h2 {
+  margin: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 3.7rem;
+  line-height: 1.1;
+}
+
+p { margin: 0; }
+
+a { color: inherit; text-decoration: none; }
+a:active { opacity: .7; }
+
+sup { position: relative; vertical-align: baseline; top: -.4em; }
+
+img { display: block; max-width: 100%; height: auto; }
+
+/* ---------- page blocks ---------- */
+
+.page {
+  padding: 2.5rem;
+  box-sizing: border-box;
+}
+.light { background: #eaeaea; color: #5c0a1c; }  /* light grey pages: burgundy text (dark ones keep white) */
+.tall { min-height: 100vh; }       /* at least one screen high */
+.center { text-align: center; }
+.text u { text-decoration-thickness: 1px; text-underline-offset: .15em; }  /* links in the text */
+
+.space { height: 1.92rem; }        /* one empty line */
+
+@media (orientation: portrait) {
+  .page { padding: 1rem; }
+}
+
+/* ---------- photo rows ----------
+   Each .row is one line of pictures, all the same height, filling the width.
+   Every picture in a row has style="--r: 1.509": its width divided by its
+   height (for example 1600 / 1060). That's all the layout needs.          */
+
+.row { display: flex; gap: .25rem; margin-bottom: .25rem; }
+.row > * { flex: calc(var(--r) * 100) 1 0; min-width: 0; }
+.row img { width: 100%; }
+.gallery-wide-gap .row { gap: .5rem; margin-bottom: .5rem; }
+@media (orientation: portrait) {
+  /* primes on a phone: one picture per line, so each one is big enough to see */
+  .gallery-wide-gap .row { display: block; margin-bottom: 0; }
+  .gallery-wide-gap figure { margin-bottom: 2rem; }
+}
+
+figure { margin: 0; }
+figcaption, .caption {
+  margin: 1.2rem 0 .5rem;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* domino portraits: each photo next to its domino version, both the same height */
+.pairs .row { gap: 1rem; margin-bottom: 1rem; }
+
+/* ---------- home ---------- */
+
+.home {
+  min-height: 100vh;
+  background: #841e3e;  /* burgundy: the exact ink colour of Will's notes */
+  color: #fff;
+}
+.home-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2rem;
+}
+.home-cols nav { padding-top: 3.84rem; }
+.home-cols img { width: 61%; }
+.home-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 2.5rem;
+  text-align: center;
+}
+@media (orientation: portrait) {
+  .home-cols { grid-template-columns: 1fr; }
+  .home-cols nav { padding-bottom: 5rem; }
+  .home-cols img { width: 100%; }
+  .home-footer { bottom: 1.2rem; }
+}
+
+/* the little face in the corner that links home */
+.home-button {
+  position: fixed;
+  right: 1.7rem;
+  bottom: 2.5rem;
+  width: 5.8rem;
+  z-index: 1;
+}
+
+/* ---------- about ---------- */
+
+.about {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.about-box { width: 70%; padding: 3rem; box-sizing: border-box; }
+.about h2 { font-size: 2rem; line-height: 1; letter-spacing: .084rem; }
+.about h2 + h2 { margin-top: 1.2rem; }
+@media (orientation: portrait) {
+  .about-box { width: 100%; padding: 1rem; }
+}
+
+/* ---------- sound clip on the primes page ---------- */
+
+.player {
+  display: flex;
+  align-items: stretch;
+  max-width: 36rem;
+  height: 3.3rem;
+  margin: 1px 1px 1em;
+  background: #fff;
+  outline: 1px solid rgba(0, 0, 0, .15);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.player button {
+  width: 3.3rem;
+  border: 0;
+  border-right: 1px solid rgba(0, 0, 0, .15);
+  background: transparent;
+  color: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.player span { padding: 0 1rem; align-self: center; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player .note { flex: none; }
+@media (orientation: portrait) {
+  .player { max-width: none; }
+}
