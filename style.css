@@ -126,7 +126,7 @@ figcaption, .caption {
 }
 @media (orientation: portrait) {
   .home-cols { grid-template-columns: 1fr; }
-  .home-cols nav { padding-bottom: 5rem; }
+  .home-cols nav { padding-bottom: 1rem; }  /* small, so the face stays clear of the footer */
   .home-cols img { width: 100%; }
   .home-footer { bottom: 1.2rem; }
 }
@@ -154,6 +154,15 @@ figcaption, .caption {
 .about h2 + h2 { margin-top: 1.2rem; }
 @media (orientation: portrait) {
   .about-box { width: 100%; padding: 1rem; }
+}
+
+/* ---------- ditherio ---------- */
+
+/* a wall of square pictures, 6 across (3 on phones); tapping one changes its colour */
+.dither-wall { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; }
+.dither-wall img { width: 100%; aspect-ratio: 1; object-fit: cover; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@media (orientation: portrait) {
+  .dither-wall { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* ---------- sound clip on the primes page ---------- */

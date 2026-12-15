@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ditherio — Will Dean</title>
+<meta name="description" content="Will Dean's personal website for math, art, and other escapades.">
+<meta property="og:title" content="Will Dean">
+<meta property="og:description" content="Will Dean's personal website for math, art, and other escapades.">
+<meta property="og:image" content="https://willdean.rocks/images/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="home-button" href="./" aria-label="home"><img src="images/edosan-small.webp" width="250" height="260" alt=""></a>
+<main class="page light tall">
+  <h1 class="center">ditherio</h1>
+  <div class="space"></div>
+  <div class="dither-wall">
+    <img data-pic="IMG_9703" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_0002" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_9840" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_9767" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_5830" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_0238" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_9735" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_9856" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_4060" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_0307" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_9971" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_9733" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_5429" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_0826" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_5836" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_5842" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_5847" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_9734" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_9856-closeup-120-120" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_0238-closeup-72-48" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_0238-closeup-360-336" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_0307-closeup-264-48" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_5841-closeup-264-120" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_9767-closeup-168-360" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="vague-glow-3" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="vague-arc-3" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="vague-streak-2" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="vague-horizon-3" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="vague-clouds-1" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="vague-water-5" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="vague-glow-6" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="vague-water-9" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="vague-clouds-10" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_4609" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_4581" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="R1-06503-0033" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="000017450025" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="000017450013" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="000017450023" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="000017450006" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_4573" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="IMG_4572" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="R1-03819-0002" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="R1-06503-0013" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="R1-06504-036A" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="R1-06503-0019" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="R1-06503-0008" width="480" height="480" alt="" loading="lazy">
+    <img data-pic="R1-06503-0032" width="480" height="480" alt="" loading="lazy">
+  </div>
+</main>
+<script>
+  // Every visit: shuffle the pictures, then give each one a random colour, never the same as the picture just before it.
+  // Tapping a picture steps it to the next colour around the colour wheel, so five taps bring it back.
+  const wall = document.querySelector('.dither-wall');
+  const pics = [...wall.children];
+  for (let i = pics.length - 1; i > 0; i--) {  // shuffle: swap each picture with a random one at or before it
+    const j = Math.floor(Math.random() * (i + 1));
+    [pics[i], pics[j]] = [pics[j], pics[i]];
+  }
+  const colours = ["burgundy", "rust", "olive", "blue", "plum"];  // in order around the colour wheel
+  function pick(avoid) {
+    const choices = colours.filter(c => c !== avoid);
+    return choices[Math.floor(Math.random() * choices.length)];
+  }
+  function paint(img, colour) {
+    img.dataset.colour = colour;
+    img.src = `images/ditherio/${colour}/${img.dataset.pic}.webp`;
+  }
+  let last = '';
+  for (const img of pics) {
+    last = pick(last);
+    paint(img, last);
+    wall.append(img);  // moves it to the end, so the wall ends up in the shuffled order
+  }
+  wall.addEventListener('click', e => {
+    const img = e.target;
+    if (img.tagName !== 'IMG') return;
+    paint(img, colours[(colours.indexOf(img.dataset.colour) + 1) % colours.length]);
+  });
+</script>
+</body>
+</html>
