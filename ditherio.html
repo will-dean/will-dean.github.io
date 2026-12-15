@@ -67,10 +67,18 @@
     <img data-pic="R1-06503-0008" width="480" height="480" alt="" loading="lazy">
     <img data-pic="R1-06503-0032" width="480" height="480" alt="" loading="lazy">
   </div>
+  <div class="dither-prize" hidden>
+    <div>
+      <img src="images/edosan-small.webp" width="250" height="260" alt="">
+      <h2>all <span></span>!</h2>
+      <p>you have way too much free&nbsp;time&nbsp;^_^</p>
+    </div>
+  </div>
 </main>
 <script>
   // Every visit: shuffle the pictures, then give each one a random colour, never the same as the picture just before it.
   // Tapping a picture steps it to the next colour around the colour wheel, so five taps bring it back.
+  // Easter egg: once every picture is the same colour, a little prize pops up in that colour. Tap anywhere to close it.
   const wall = document.querySelector('.dither-wall');
   const pics = [...wall.children];
   for (let i = pics.length - 1; i > 0; i--) {  // shuffle: swap each picture with a random one at or before it
@@ -78,6 +86,7 @@
     [pics[i], pics[j]] = [pics[j], pics[i]];
   }
   const colours = ["burgundy", "rust", "olive", "blue", "plum"];  // in order around the colour wheel
+  const shades = {"burgundy": ["#5c0a1c", "#f6e3df"], "rust": ["#6b3326", "#f7e7da"], "olive": ["#646347", "#f2eeac"], "blue": ["#173a5e", "#e3eef6"], "plum": ["#3e2150", "#ece0f3"]};  // each colour's dark and light shade
   function pick(avoid) {
     const choices = colours.filter(c => c !== avoid);
     return choices[Math.floor(Math.random() * choices.length)];
@@ -92,11 +101,19 @@
     paint(img, last);
     wall.append(img);  // moves it to the end, so the wall ends up in the shuffled order
   }
+  const prize = document.querySelector('.dither-prize');
   wall.addEventListener('click', e => {
     const img = e.target;
     if (img.tagName !== 'IMG') return;
-    paint(img, colours[(colours.indexOf(img.dataset.colour) + 1) % colours.length]);
+    const colour = colours[(colours.indexOf(img.dataset.colour) + 1) % colours.length];
+    paint(img, colour);
+    if (pics.every(p => p.dataset.colour === colour)) {
+      prize.querySelector('span').textContent = colour;
+      [prize.firstElementChild.style.background, prize.firstElementChild.style.color] = shades[colour];
+      prize.hidden = false;
+    }
   });
+  prize.addEventListener('click', () => { prize.hidden = true; });
 </script>
 </body>
 </html>

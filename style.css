@@ -165,6 +165,14 @@ figcaption, .caption {
   .dither-wall { grid-template-columns: repeat(3, 1fr); }
 }
 
+/* the easter egg: pops up once every picture is the same colour; tap anywhere to close it */
+.dither-prize { position: fixed; inset: 0; z-index: 2; display: grid; place-items: center; background: rgba(0, 0, 0, .35); cursor: pointer; }
+.dither-prize[hidden] { display: none; }
+.dither-prize > div { width: min(85vw, 34rem); padding: 2.5rem; box-sizing: border-box; text-align: center; animation: pop .3s ease-out; }
+.dither-prize img { width: 45%; margin: 0 auto 1.5rem; }
+.dither-prize p { margin-top: 1rem; }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } }
+
 /* ---------- sound clip on the primes page ---------- */
 
 .player {
