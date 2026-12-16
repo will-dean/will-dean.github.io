@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AAA rational approximation — Will Dean</title>
+<meta property="og:title" content="Will Dean">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css?v=20567ba2">
+</head>
+<body>
+<a class="home-button" href="./" aria-label="home"><img src="images/edosan-small.webp" width="250" height="260" alt=""></a>
+<main class="page light tall">
+  <h1 class="center">AAA</h1>
+  <p class="center caption">rational approximation, live</p>
+  <div class="space"></div>
+
+  <div class="aaa">
+  <div class="aaa-controls">
+    <div class="aaa-fns"></div>
+    <label><span id="aaa-n-label">degree n</span><br><input id="aaa-n" type="range" min="0" max="20" value="5"></label>
+  </div>
+
+  <div class="aaa-panels">
+    <div>
+      <canvas id="aaa-plot"></canvas>
+      <canvas id="aaa-poles"></canvas>
+      <canvas id="aaa-err"></canvas>
+      <p class="caption aaa-legend"><span><span class="aaa-key-f"></span> f</span> <span><span class="aaa-key-r"></span> r</span> <span>● support points (drag them sideways)</span> <span>× poles of r</span> <span>○ poles of f</span></p>
+      <p class="caption" id="aaa-readout"></p>
+    </div>
+    <div>
+      <canvas id="aaa-bars"></canvas>
+      <p class="caption"><span id="aaa-bar-info"></span> <button id="aaa-reset" type="button" hidden>reset to AAA’s r</button></p>
+      <p class="caption">× between two bars: same sign, so r has a pole between their support points</p>
+    </div>
+  </div>
+  <div class="space"></div>
+  <div class="space"></div>
+
+  <div class="text aaa-text">
+    <p>The AAA algorithm writes a rational function in barycentric form,</p>
+    <p class="aaa-formula">r(x) = <span class="frac"><span>Σ<sub>k</sub> w<sub>k</sub> f<sub>k</sub> / (x − t<sub>k</sub>)</span><span>Σ<sub>k</sub> w<sub>k</sub> / (x − t<sub>k</sub>)</span></span></p>
+    <p>with f<sub>k</sub> = f(t<sub>k</sub>). It adds the support points t<sub>k</sub> one at a time, each where the error is worst so far, and picks the weights w<sub>k</sub> by least squares: they’re the smallest singular vector of a Loewner matrix built from samples of f.</p>
+    <p>From <u><a href="https://arxiv.org/abs/1612.00337" target="_blank">Nakatsukasa, Sète &amp; Trefethen (2018)</a></u>; lots more in <u><a href="https://arxiv.org/abs/2510.16237" target="_blank">Applications of AAA rational approximation</a></u>.</p>
+  </div>
+  </div>
+  <div class="space"></div>
+</main>
+<script src="aaa.js?v=2893dde5"></script>
+</body>
+</html>
