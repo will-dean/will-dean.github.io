@@ -154,7 +154,7 @@ figcaption, .caption {
 }
 .about-box { width: 70%; padding: 3rem; box-sizing: border-box; }
 .about-photo { width: 22rem; margin: 0 auto 2.5rem; }  /* Will's photo, cut out of its background and dotted like ditherio */
-.about h2 { font-size: 2rem; line-height: 1; letter-spacing: .084rem; text-wrap: balance; }  /* even line lengths, no lone last word */
+.about h2 { font-size: 2rem; line-height: 1.1; letter-spacing: .084rem; text-wrap: balance; }  /* even line lengths, no lone last word */
 .about h2 a { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: .06em; }  /* links in the text look like links */
 .about h2 + h2 { margin-top: 1.2rem; }
 @media (orientation: portrait) {
