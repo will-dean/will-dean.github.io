@@ -228,7 +228,7 @@ figcaption, .caption {
 #aaa-bars { height: 48.5rem; touch-action: none; cursor: ns-resize; }  /* as tall as the three panels on the left */
 #aaa-reset { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px; margin-left: 1rem; }
 #aaa-readout { min-height: 1em; }
-.aaa-pole { color: #ff0000; }  /* the × that marks a pole of r, red like on the plots */
+.aaa-pole { color: #ff0000; }  /* the red dot that marks a pole of r, like on the plots */
 .aaa-text { max-width: 60rem; }
 .aaa-text p + p { margin-top: 1rem; }
 .aaa-formula { margin: 1.5rem 0 !important; text-align: center; }

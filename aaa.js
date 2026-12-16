@@ -326,13 +326,9 @@
     ctx.fillStyle = BURGUNDY;
     ctx.beginPath(); ctx.arc(x, y, (big ? 0.6 : 0.42) * rem(), 0, 2 * Math.PI); ctx.fill();
   }
-  function cross(ctx, x, y) {      // a pole of r
-    var r = rem(), s = 0.38 * r;
-    ctx.strokeStyle = POLE_RED; ctx.lineWidth = 0.17 * r;
-    ctx.beginPath();
-    ctx.moveTo(x - s, y - s); ctx.lineTo(x + s, y + s);
-    ctx.moveTo(x + s, y - s); ctx.lineTo(x - s, y + s);
-    ctx.stroke();
+  function poleDot(ctx, x, y) {    // a pole of r: a filled red dot
+    ctx.fillStyle = POLE_RED;
+    ctx.beginPath(); ctx.arc(x, y, 0.4 * rem(), 0, 2 * Math.PI); ctx.fill();
   }
   function ring(ctx, x, y) {       // a pole of f
     var r = rem();
@@ -430,7 +426,7 @@
     ctx.beginPath(); ctx.rect(g.left - r, g.top - 0.4 * r, W - 1 - (g.left - r), H - 1 - (g.top - 0.4 * r)); ctx.clip();
     hoverBand(ctx, g, g.top, g.bottom);
 
-    // real poles of r: dashed lines, down to the × on the real axis in the panel below
+    // real poles of r: dashed lines, down to the red dot on the real axis in the panel below
     ctx.strokeStyle = POLE_RED; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
     realP.forEach(function (p) { line(ctx, px(p), g.top, px(p), H); });
     ctx.setLineDash([]);
@@ -451,7 +447,7 @@
   }
 
   // The complex plane: the interval [a, b] runs along the middle (the real axis), lined up with
-  // the plot above. × are the poles of r, ○ the poles of f.
+  // the plot above. Red dots are the poles of r, gray rings the poles of f.
   function drawPoles(poles) {
     var c = prepare(poleCanvas), ctx = c.ctx, W = c.W, H = c.H, r = rem(), g = xAxis(W);
     var top = 3 * r, bottom = H - 0.6 * r, mid = (top + bottom) / 2;
@@ -459,7 +455,7 @@
     var inside = function (p) { return p[0] >= fn.a && p[0] <= fn.b && Math.abs(p[1]) <= fn.im; };
 
     frame(ctx, W, H);
-    header(ctx, [[null, 'poles in the complex plane'], [cross, 'poles of r'], [ring, 'poles of f']]);
+    header(ctx, [[null, 'poles in the complex plane'], [poleDot, 'poles of r'], [ring, 'poles of f']]);
 
     ctx.strokeStyle = FAINT; ctx.lineWidth = 1;
     line(ctx, g.left, mid, g.right, mid);
@@ -481,7 +477,7 @@
 
     var outside = 0;
     poles.forEach(function (p) {
-      if (inside(p)) cross(ctx, g.px(p[0]), py(p[1])); else outside++;
+      if (inside(p)) poleDot(ctx, g.px(p[0]), py(p[1])); else outside++;
     });
     ctx.restore();
 
@@ -579,14 +575,7 @@
       }
 
       // neighbours with the same sign: r must have a pole between their support points
-      if (j > 0 && w[k] * w[order[j - 1]] > 0) {
-        var s = 0.45 * r;
-        ctx.strokeStyle = POLE_RED; ctx.lineWidth = 0.15 * r;
-        ctx.beginPath();
-        ctx.moveTo(x0 - s, L.mid - s); ctx.lineTo(x0 + s, L.mid + s);
-        ctx.moveTo(x0 + s, L.mid - s); ctx.lineTo(x0 - s, L.mid + s);
-        ctx.stroke();
-      }
+      if (j > 0 && w[k] * w[order[j - 1]] > 0) poleDot(ctx, x0, L.mid);
     }
 
     if (hover >= 0) {
