@@ -153,12 +153,12 @@ figcaption, .caption {
   text-align: center;
 }
 .about-box { width: 70%; padding: 3rem; box-sizing: border-box; }
-.about-photo { width: 18rem; margin: 0 auto 2.5rem; }  /* Will's photo, cut out of its background and dotted like ditherio */
+.about-photo { width: 22rem; margin: 0 auto 2.5rem; }  /* Will's photo, cut out of its background and dotted like ditherio */
 .about h2 { font-size: 2rem; line-height: 1; letter-spacing: .084rem; }
 .about h2 + h2 { margin-top: 1.2rem; }
 @media (orientation: portrait) {
   .about-box { width: 100%; padding: 1rem; }
-  .about-photo { width: 54%; }
+  .about-photo { width: 66%; }
 }
 
 /* ---------- ditherio ---------- */
