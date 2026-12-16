@@ -70,6 +70,7 @@ img { display: block; max-width: 100%; height: auto; }
 .tall { min-height: 100vh; }       /* at least one screen high */
 .center { text-align: center; }
 .text u { text-decoration-thickness: 1px; text-underline-offset: .15em; }  /* links in the text */
+h2.text { text-wrap: balance; }  /* big lines that wrap get even line lengths, no lone last word */
 
 .space { height: 1.92rem; }        /* one empty line */
 
