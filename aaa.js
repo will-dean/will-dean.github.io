@@ -16,7 +16,7 @@
 
   var BURGUNDY = '#5c0a1c';
   var F_COLOUR = '#bcaeb1';                 // f is drawn wide and pale, r thin and dark on top of it
-  var FAINT = 'rgba(92, 10, 28, .18)';      // axes, grid lines and the frame around the weights
+  var FAINT = 'rgba(92, 10, 28, .18)';      // axes, grid lines and the frames around the panels
   var HIGHLIGHT = 'rgba(92, 10, 28, .07)';  // behind the support point and bar under the pointer
   var NMAX = 20;                            // highest degree on the slider
   var SAMPLES = 1001;                       // AAA samples f at this many equally spaced points
@@ -272,7 +272,7 @@
 
   // The three left panels share one x-axis: the interval [a, b].
   function xAxis(W) {
-    var r = rem(), left = 3.4 * r, right = W - 0.6 * r;
+    var r = rem(), left = 4.4 * r, right = W - 1 * r;   // room on the left for labels like −0.5i
     return {
       left: left,
       right: right,
@@ -281,10 +281,10 @@
     };
   }
 
-  // Where things go on the top plot.
+  // Where things go on the top plot (under its legend).
   function plotGeometry(W, H) {
     var r = rem(), g = xAxis(W);
-    g.top = 0.6 * r;
+    g.top = 3 * r;
     g.bottom = H - 0.6 * r;
     g.py = function (y) { return g.bottom - (y - fn.ylim[0]) / (fn.ylim[1] - fn.ylim[0]) * (g.bottom - g.top); };
     return g;
@@ -292,13 +292,51 @@
 
   function line(ctx, x0, y0, x1, y1) { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
 
-  // A small label in the top left corner of a panel, on a patch of page colour so lines don't run through it.
-  function title(ctx, text, x, y) {
+  // Every panel has a light frame, and a line along its top with its title and legend.
+  function frame(ctx, W, H) {
+    ctx.strokeStyle = FAINT; ctx.lineWidth = 1;
+    ctx.strokeRect(0.5, 0.5, W - 1, H - 1);
+  }
+
+  // items: [mark, label] pairs, where mark draws a small sample of something on the plot
+  // (one of the functions below), or is null for a plain title.
+  function header(ctx, items) {
+    var r = rem(), x = 1.1 * r, y = 1 * r;
+    items.forEach(function (item) {
+      if (item[0]) { item[0](ctx, x + 0.8 * r, y + 0.6 * r); x += 2 * r; }
+      ctx.fillStyle = BURGUNDY; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillText(item[1], x, y);
+      x += ctx.measureText(item[1]).width + 1.6 * r;
+    });
+  }
+
+  // The marks on the plots, each centred at (x, y); the legends use the same ones.
+  function fSample(ctx, x, y) {
     var r = rem();
-    ctx.fillStyle = '#eaeaea';
-    ctx.fillRect(x - 0.3 * r, y - 0.2 * r, ctx.measureText(text).width + 0.6 * r, 1.5 * r);
-    ctx.fillStyle = BURGUNDY; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    ctx.fillText(text, x, y);
+    ctx.strokeStyle = F_COLOUR; ctx.lineWidth = 0.7 * r;
+    line(ctx, x - 0.45 * r, y, x + 0.45 * r, y);
+  }
+  function rSample(ctx, x, y) {
+    var r = rem();
+    ctx.strokeStyle = BURGUNDY; ctx.lineWidth = 0.17 * r;
+    line(ctx, x - 0.7 * r, y, x + 0.7 * r, y);
+  }
+  function dot(ctx, x, y, big) {   // a support point
+    ctx.fillStyle = BURGUNDY;
+    ctx.beginPath(); ctx.arc(x, y, (big ? 0.6 : 0.42) * rem(), 0, 2 * Math.PI); ctx.fill();
+  }
+  function cross(ctx, x, y) {      // a pole of r
+    var r = rem(), s = 0.38 * r;
+    ctx.strokeStyle = BURGUNDY; ctx.lineWidth = 0.17 * r;
+    ctx.beginPath();
+    ctx.moveTo(x - s, y - s); ctx.lineTo(x + s, y + s);
+    ctx.moveTo(x + s, y - s); ctx.lineTo(x - s, y + s);
+    ctx.stroke();
+  }
+  function ring(ctx, x, y) {       // a pole of f
+    var r = rem();
+    ctx.strokeStyle = F_COLOUR; ctx.lineWidth = 0.22 * r;
+    ctx.beginPath(); ctx.arc(x, y, 0.6 * r, 0, 2 * Math.PI); ctx.stroke();
   }
 
   // A soft vertical band behind the support point under the pointer, in each left panel.
@@ -373,6 +411,9 @@
     var c = prepare(plotCanvas), ctx = c.ctx, W = c.W, H = c.H, r = rem(), g = plotGeometry(W, H);
     var px = g.px, py = g.py;
 
+    frame(ctx, W, H);
+    header(ctx, [[fSample, 'f'], [rSample, 'r'], [dot, 'support points (drag them sideways)']]);
+
     // axes, and a few y values in the margin
     ctx.strokeStyle = FAINT; ctx.lineWidth = 1;
     line(ctx, g.left, py(0), g.right, py(0));
@@ -383,8 +424,9 @@
       line(ctx, g.left - 0.4 * r, py(y), g.left, py(y));
     });
 
+    // inside the frame and under the legend (where r shoots off past the top, it stops here)
     ctx.save();
-    ctx.beginPath(); ctx.rect(g.left - r, 0, g.right - g.left + 2 * r, H); ctx.clip();
+    ctx.beginPath(); ctx.rect(g.left - r, g.top - 0.4 * r, W - 1 - (g.left - r), H - 1 - (g.top - 0.4 * r)); ctx.clip();
     hoverBand(ctx, g, g.top, g.bottom);
 
     // real poles of r: dashed lines, down to the × on the real axis in the panel below
@@ -402,8 +444,7 @@
         ctx.beginPath(); ctx.arc(px(aaaT[k]), py(aaaF[k]), 0.4 * r, 0, 2 * Math.PI); ctx.stroke();
         ctx.globalAlpha = 1;
       }
-      ctx.fillStyle = BURGUNDY;
-      ctx.beginPath(); ctx.arc(px(t[k]), py(fk[k]), (k === hover ? 0.6 : 0.42) * r, 0, 2 * Math.PI); ctx.fill();
+      dot(ctx, px(t[k]), py(fk[k]), k === hover);
     }
     ctx.restore();
   }
@@ -412,9 +453,12 @@
   // the plot above. × are the poles of r, ○ the poles of f.
   function drawPoles(poles) {
     var c = prepare(poleCanvas), ctx = c.ctx, W = c.W, H = c.H, r = rem(), g = xAxis(W);
-    var top = 0.6 * r, bottom = H - 0.6 * r, mid = (top + bottom) / 2;
+    var top = 3 * r, bottom = H - 0.6 * r, mid = (top + bottom) / 2;
     var py = function (im) { return mid - im / fn.im * (mid - top); };
     var inside = function (p) { return p[0] >= fn.a && p[0] <= fn.b && Math.abs(p[1]) <= fn.im; };
+
+    frame(ctx, W, H);
+    header(ctx, [[null, 'poles in the complex plane'], [cross, 'poles of r'], [ring, 'poles of f']]);
 
     ctx.strokeStyle = FAINT; ctx.lineWidth = 1;
     line(ctx, g.left, mid, g.right, mid);
@@ -422,10 +466,9 @@
     ctx.fillStyle = BURGUNDY; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     ctx.fillText(fmt(fn.im) + 'i', g.left - 0.8 * r, top + 0.3 * r);
     ctx.fillText(fmt(-fn.im) + 'i', g.left - 0.8 * r, bottom - 0.3 * r);
-    title(ctx, 'poles in the complex plane', g.left + 0.5 * r, top);
 
     ctx.save();
-    ctx.beginPath(); ctx.rect(g.left - r, 0, g.right - g.left + 2 * r, H); ctx.clip();
+    ctx.beginPath(); ctx.rect(g.left - r, top - 0.8 * r, W - 1 - (g.left - r), H - 1 - (top - 0.8 * r)); ctx.clip();
     hoverBand(ctx, g, top, bottom);
 
     for (var k = 0; k < t.length; k++) {
@@ -433,20 +476,11 @@
       ctx.beginPath(); ctx.arc(g.px(t[k]), mid, (k === hover ? 0.4 : 0.25) * r, 0, 2 * Math.PI); ctx.fill();
     }
 
-    ctx.strokeStyle = F_COLOUR; ctx.lineWidth = 0.22 * r;
-    fn.poles.filter(inside).forEach(function (p) {
-      ctx.beginPath(); ctx.arc(g.px(p[0]), py(p[1]), 0.6 * r, 0, 2 * Math.PI); ctx.stroke();
-    });
+    fn.poles.filter(inside).forEach(function (p) { ring(ctx, g.px(p[0]), py(p[1])); });
 
-    var s = 0.38 * r, outside = 0;
-    ctx.strokeStyle = BURGUNDY; ctx.lineWidth = 0.17 * r;
+    var outside = 0;
     poles.forEach(function (p) {
-      if (!inside(p)) { outside++; return; }
-      var x = g.px(p[0]), y = py(p[1]);
-      ctx.beginPath();
-      ctx.moveTo(x - s, y - s); ctx.lineTo(x + s, y + s);
-      ctx.moveTo(x + s, y - s); ctx.lineTo(x - s, y + s);
-      ctx.stroke();
+      if (inside(p)) cross(ctx, g.px(p[0]), py(p[1])); else outside++;
     });
     ctx.restore();
 
@@ -460,8 +494,11 @@
   // Returns the largest error.
   function drawError(RX) {
     var c = prepare(errCanvas), ctx = c.ctx, W = c.W, H = c.H, r = rem(), g = xAxis(W);
-    var top = 0.6 * r, bottom = H - 2.2 * r, lo = -16, hi = 2;
+    var top = 3 * r, bottom = H - 2.2 * r, lo = -16, hi = 2;
     var py = function (e) { return bottom - (e - lo) / (hi - lo) * (bottom - top); };
+
+    frame(ctx, W, H);
+    header(ctx, [[null, 'error |f − r|']]);
 
     ctx.strokeStyle = FAINT; ctx.lineWidth = 1; ctx.fillStyle = BURGUNDY;
     ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
@@ -491,7 +528,6 @@
     }
     ctx.stroke();
     ctx.restore();
-    title(ctx, 'error |f − r|', g.left + 0.5 * r, top);
     return biggest;
   }
 
@@ -512,9 +548,9 @@
   function drawBars() {
     var c = prepare(barCanvas), ctx = c.ctx, W = c.W, H = c.H, r = rem(), L = barLayout();
 
+    frame(ctx, W, H);
+    header(ctx, [[null, 'barycentric weights']]);
     ctx.strokeStyle = FAINT; ctx.lineWidth = 1;
-    ctx.strokeRect(0.5, 0.5, W - 1, H - 1);
-    title(ctx, 'barycentric weights', 1.1 * r, 1 * r);
     line(ctx, L.pad, L.mid, W - L.pad, L.mid);
 
     var showLabels = L.col > 3.8 * r;

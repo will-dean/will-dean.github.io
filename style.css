@@ -215,7 +215,6 @@ figcaption, .caption {
 
 /* the rational approximation demo: plots of f and r, their poles and the error on the left, the draggable weights on the right */
 .aaa { margin: 0 5.5rem; }  /* room on the right for the home button, so it never covers the weights */
-.aaa-legend > span { white-space: nowrap; margin-right: 1rem; }
 .aaa-controls { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; margin-bottom: 1.5rem; font-size: 1.4rem; }
 .aaa-controls button, #aaa-reset { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; letter-spacing: inherit; }
 .aaa-fns button { margin-right: 1.6rem; opacity: .5; }
@@ -224,13 +223,11 @@ figcaption, .caption {
 .aaa-panels { display: grid; grid-template-columns: 3fr 2fr; gap: 3rem; }
 .aaa-panels canvas { display: block; width: 100%; }
 #aaa-plot { height: 26rem; touch-action: pan-y; }  /* sideways drags move a support point; up and down still scrolls */
-#aaa-poles { height: 9rem; margin-top: .4rem; }
-#aaa-err { height: 10rem; margin-top: .4rem; }
-#aaa-bars { height: 45.8rem; touch-action: none; cursor: ns-resize; }
+#aaa-poles { height: 10rem; margin-top: 1rem; }
+#aaa-err { height: 10.5rem; margin-top: 1rem; }
+#aaa-bars { height: 48.5rem; touch-action: none; cursor: ns-resize; }  /* as tall as the three panels on the left */
 #aaa-reset { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px; margin-left: 1rem; }
-.aaa-key-f, .aaa-key-r { display: inline-block; width: 1.6rem; vertical-align: middle; border-top: .5rem solid #bcaeb1; }
-.aaa-key-r { border-top: .17rem solid #5c0a1c; }
-#aaa-readout { margin-top: 0; min-height: 1em; }
+#aaa-readout { min-height: 1em; }
 .aaa-text { max-width: 60rem; }
 .aaa-text p + p { margin-top: 1rem; }
 .aaa-formula { margin: 1.5rem 0 !important; text-align: center; }
@@ -240,8 +237,7 @@ figcaption, .caption {
 @media (orientation: portrait) {
   .aaa { margin: 0; }
   .aaa-panels { grid-template-columns: 1fr; }
-  #aaa-plot { height: 24rem; }
-  #aaa-poles { height: 8rem; }
+  #aaa-plot { height: 25rem; }
   #aaa-bars { height: 30rem; }
   .aaa-text { padding-bottom: 7rem; }  /* keep the text clear of the home button */
 }
