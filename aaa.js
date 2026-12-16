@@ -18,6 +18,7 @@
   var F_COLOUR = '#bcaeb1';                 // f is drawn wide and pale, r thin and dark on top of it
   var FAINT = 'rgba(92, 10, 28, .18)';      // axes, grid lines and the frames around the panels
   var HIGHLIGHT = 'rgba(92, 10, 28, .07)';  // behind the support point and bar under the pointer
+  var POLE_RED = '#ff0000';                 // poles of r, in MATLAB's red, as in Trefethen's plots
   var NMAX = 20;                            // highest degree on the slider
   var SAMPLES = 1001;                       // AAA samples f at this many equally spaced points
   var PLOT_POINTS = 1500;                   // and the curves are drawn through this many
@@ -327,7 +328,7 @@
   }
   function cross(ctx, x, y) {      // a pole of r
     var r = rem(), s = 0.38 * r;
-    ctx.strokeStyle = BURGUNDY; ctx.lineWidth = 0.17 * r;
+    ctx.strokeStyle = POLE_RED; ctx.lineWidth = 0.17 * r;
     ctx.beginPath();
     ctx.moveTo(x - s, y - s); ctx.lineTo(x + s, y + s);
     ctx.moveTo(x + s, y - s); ctx.lineTo(x - s, y + s);
@@ -430,7 +431,7 @@
     hoverBand(ctx, g, g.top, g.bottom);
 
     // real poles of r: dashed lines, down to the × on the real axis in the panel below
-    ctx.strokeStyle = BURGUNDY; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = POLE_RED; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
     realP.forEach(function (p) { line(ctx, px(p), g.top, px(p), H); });
     ctx.setLineDash([]);
 
@@ -580,7 +581,7 @@
       // neighbours with the same sign: r must have a pole between their support points
       if (j > 0 && w[k] * w[order[j - 1]] > 0) {
         var s = 0.45 * r;
-        ctx.strokeStyle = BURGUNDY; ctx.lineWidth = 0.15 * r;
+        ctx.strokeStyle = POLE_RED; ctx.lineWidth = 0.15 * r;
         ctx.beginPath();
         ctx.moveTo(x0 - s, L.mid - s); ctx.lineTo(x0 + s, L.mid + s);
         ctx.moveTo(x0 + s, L.mid - s); ctx.lineTo(x0 - s, L.mid + s);
