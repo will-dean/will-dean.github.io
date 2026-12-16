@@ -161,6 +161,7 @@ figcaption, .caption {
 @media (orientation: portrait) {
   .about-box { width: 100%; padding: 1rem; }
   .about-photo { width: 66%; }
+  .about { padding-bottom: 9rem; box-sizing: border-box; }  /* keep the text clear of the home button */
 }
 
 /* ---------- ditherio ---------- */
