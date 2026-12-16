@@ -23,9 +23,25 @@
   var SAMPLES = 1001;                       // AAA samples f at this many equally spaced points
   var PLOT_POINTS = 1500;                   // and the curves are drawn through this many
 
+  // The gamma function: the Lanczos approximation (g = 7, 9 terms, about 15 digits) for x >= 1/2,
+  // and the reflection formula Γ(x) Γ(1 − x) = π / sin(πx) below that.
+  var LANCZOS = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
+    -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  function gamma(x) {
+    if (x < 0.5) {
+      var k = Math.round(x), sinpi = (k % 2 ? -1 : 1) * Math.sin(Math.PI * (x - k));   // sin(πx), accurate near the poles
+      return Math.PI / (sinpi * gamma(1 - x));
+    }
+    x -= 1;
+    var sum = LANCZOS[0], t = x + 7.5;
+    for (var i = 1; i < 9; i++) sum += LANCZOS[i] / (x + i);
+    return Math.sqrt(2 * Math.PI) * Math.pow(t, x + 0.5) * Math.exp(-t) * sum;
+  }
+
   // The functions to choose from, each on its own interval [a, b].
   // ylim and yticks: the top plot's window. im: how far up and down the complex plane reaches.
   // poles: the poles of f itself in that window, as [re, im], to compare with r's.
+  // (Γ's interval is chosen so that no sample lands right on one of its poles.)
   var FUNCTIONS = [
     { name: 'tanh(x)', f: Math.tanh, a: -5, b: 5, ylim: [-1.5, 1.5], yticks: [-1, 1], im: 6, n: 5,
       poles: [[0, Math.PI / 2], [0, -Math.PI / 2], [0, 3 * Math.PI / 2], [0, -3 * Math.PI / 2]] },
@@ -33,7 +49,10 @@
     { name: 'tan(x)', f: Math.tan, a: -4, b: 4, ylim: [-6, 6], yticks: [-5, 5], im: 2, n: 7,
       poles: [[-Math.PI / 2, 0], [Math.PI / 2, 0]] },
     { name: '1/(1+25x²)', f: function (x) { return 1 / (1 + 25 * x * x); }, a: -1, b: 1, ylim: [-0.35, 1.35], yticks: [0, 1], im: 0.5, n: 2,
-      poles: [[0, 0.2], [0, -0.2]] }
+      poles: [[0, 0.2], [0, -0.2]] },
+    { name: 'Γ(x)', f: gamma, a: -3.7, b: 4.1, ylim: [-8, 8], yticks: [-5, 5], im: 1, n: 10,
+      poles: [[-3, 0], [-2, 0], [-1, 0], [0, 0]] },
+    { name: 'exp(x)', f: Math.exp, a: -1, b: 1, ylim: [-0.4, 3.1], yticks: [0, 1, 2], im: 2, n: 4, poles: [] }
   ];
 
   /* ---------- the algorithm ---------- */
