@@ -138,9 +138,9 @@ figcaption, .caption {
 /* the little face in the corner that links home */
 .home-button {
   position: fixed;
-  right: 1.7rem;
+  right: 1.49rem;  /* the picture has a little room on the top, left and right for Ed's black outline: */
   bottom: 2.5rem;
-  width: 5.8rem;
+  width: 6.22rem;  /* these two keep Ed himself the same size and in the same spot as before */
   z-index: 1;
 }
 
